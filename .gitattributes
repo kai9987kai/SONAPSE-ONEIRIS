@@ -1,0 +1,6 @@
+*.pdf binary
+*.png binary
+*.scx binary
+*.npz binary
+*.onnx binary
+*.whl binary
