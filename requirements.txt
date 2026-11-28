@@ -1,0 +1,10 @@
+./vendor/sonapse_scx-1.0.0-py3-none-any.whl
+numpy>=1.26
+torch>=2.2
+PyYAML>=6
+matplotlib>=3.8
+reportlab>=4
+
+
+psutil>=5.9
+scipy>=1.11

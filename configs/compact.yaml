@@ -1,0 +1,10 @@
+seed: 11
+width: 12
+architecture: five
+updates: 300
+batch: 48
+horizon: 4
+streams: 8
+lr: 0.006
+save_every: 50
+
