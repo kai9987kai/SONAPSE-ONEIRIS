@@ -1,0 +1,80 @@
+[
+  {
+    "experiment": 4,
+    "seed": 11,
+    "condition": "direct",
+    "position_mse": 0.09943858433204393,
+    "frame_mse": 0.0223126121951888,
+    "terminal_drift": 0.5416276454925537,
+    "first_error": 0.00517850648611784,
+    "last_error": 0.208109050989151,
+    "interactions": 640,
+    "paired_group_seconds": 0.2651021000056062,
+    "process_rss_bytes": 285446144,
+    "process_lifetime_peak_bytes": 285446144
+  },
+  {
+    "experiment": 4,
+    "seed": 11,
+    "condition": "hybrid",
+    "position_mse": 0.09763525104305397,
+    "frame_mse": 0.019940902246162295,
+    "terminal_drift": 0.620320737361908,
+    "first_error": 0.0035822498612105846,
+    "last_error": 0.2871384620666504,
+    "interactions": 640,
+    "paired_group_seconds": 0.2651021000056062,
+    "process_rss_bytes": 285446144,
+    "process_lifetime_peak_bytes": 285446144
+  },
+  {
+    "experiment": 4,
+    "seed": 11,
+    "condition": "attention",
+    "position_mse": 0.09926555352285504,
+    "frame_mse": 0.022301775713761646,
+    "terminal_drift": 0.5393259525299072,
+    "first_error": 0.005177410319447517,
+    "last_error": 0.2068507969379425,
+    "interactions": 640,
+    "paired_group_seconds": 0.2651021000056062,
+    "process_rss_bytes": 285446144,
+    "process_lifetime_peak_bytes": 285446144
+  },
+  {
+    "experiment": 13,
+    "seed": 11,
+    "condition": "reactive",
+    "success": 1.0,
+    "reward": -5.922267913818359,
+    "prediction_error": 0.053245678544044495,
+    "interactions": 1024,
+    "paired_group_seconds": 1.0350567999994382,
+    "process_rss_bytes": 287690752,
+    "process_lifetime_peak_bytes": 287690752
+  },
+  {
+    "experiment": 13,
+    "seed": 11,
+    "condition": "planning",
+    "success": 0.5,
+    "reward": -7.973824501037598,
+    "prediction_error": 0.05336315557360649,
+    "interactions": 1024,
+    "paired_group_seconds": 1.0350567999994382,
+    "process_rss_bytes": 287690752,
+    "process_lifetime_peak_bytes": 287690752
+  },
+  {
+    "experiment": 13,
+    "seed": 11,
+    "condition": "oracle",
+    "success": 1.0,
+    "reward": -6.485870361328125,
+    "prediction_error": 0.04866484925150871,
+    "interactions": 1024,
+    "paired_group_seconds": 1.0350567999994382,
+    "process_rss_bytes": 287690752,
+    "process_lifetime_peak_bytes": 287690752
+  }
+]

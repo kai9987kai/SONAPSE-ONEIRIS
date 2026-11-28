@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "ids": [
+      4,
+      13
+    ],
+    "seeds": [
+      11
+    ],
+    "split": "test",
+    "checkpoint_sha256": "37a4baf3c9409d46c9b9d896ddfdba56c81e3b8da80b8b6f56cea36100b9b931",
+    "source_sha256": "8828bb895566c05c48833a2cb88d2595de3ca9f430411bdae5d48b45264cdf9d"
+  },
+  "repository_revision": "a435b895d232e99caf14d6d5a17c1221ebacfe81",
+  "python": "3.12.10",
+  "config_hash": "e8bbcf642b52f4643d697c300750321efc8cd02c9a3ed13b4054039110d49702",
+  "architecture": {
+    "architecture": "five",
+    "batch": 48,
+    "feedback": 0.15,
+    "horizon": 4,
+    "lr": 0.006,
+    "pixel_weight": 0.18,
+    "save_every": 50,
+    "seed": 11,
+    "streams": 8,
+    "updates": 300,
+    "value_weight": 0.04,
+    "width": 12
+  },
+  "updates": 300,
+  "history": [
+    {
+      "grad_norm": 0.20718413591384888,
+      "loss": 0.15916594862937927,
+      "pixel": 0.12469024956226349,
+      "spatial": 0.06880651414394379,
+      "step": 1,
+      "value": 1.697879672050476
+    },
+    {
+      "grad_norm": 0.0742766410112381,
+      "loss": 0.041564006358385086,
+      "pixel": 0.07363299280405045,
+      "spatial": 0.014918077737092972,
+      "step": 50,
+      "value": 0.33479976654052734
+    },
+    {
+      "grad_norm": 0.12222730368375778,
+      "loss": 0.033527255058288574,
+      "pixel": 0.06752893328666687,
+      "spatial": 0.01216178573668003,
+      "step": 100,
+      "value": 0.2302565574645996
+    },
+    {
+      "grad_norm": 0.07887741178274155,
+      "loss": 0.029795868322253227,
+      "pixel": 0.06252940744161606,
+      "spatial": 0.0138039980083704,
+      "step": 150,
+      "value": 0.11841439455747604
+    },
+    {
+      "grad_norm": 0.07098770141601562,
+      "loss": 0.029895562678575516,
+      "pixel": 0.05655849725008011,
+      "spatial": 0.014731325209140778,
+      "step": 200,
+      "value": 0.12459265440702438
+    },
+    {
+      "grad_norm": 0.07131034880876541,
+      "loss": 0.027434293180704117,
+      "pixel": 0.050966229289770126,
+      "spatial": 0.015011832118034363,
+      "step": 250,
+      "value": 0.08121347427368164
+    },
+    {
+      "grad_norm": 0.0635213628411293,
+      "loss": 0.024228449910879135,
+      "pixel": 0.048038363456726074,
+      "spatial": 0.013317296281456947,
+      "step": 300,
+      "value": 0.0566062331199646
+    }
+  ],
+  "hardware": "ARMv8 (64-bit) Family 8 Model 1 Revision 201, Qualcomm Technologies Inc",
+  "platform": "Windows-11-10.0.28120-SP0",
+  "numpy": "2.4.3",
+  "torch": "2.11.0+cpu",
+  "threads": 1,
+  "dataset": "Arena.v1, synthetic cue bank, CoMuNeLab multiplex electrical subgraph (see datasets/celegans/REVISION)",
+  "checkpoint": "models/demo.scx"
+}
