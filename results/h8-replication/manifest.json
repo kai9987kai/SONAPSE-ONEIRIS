@@ -1,0 +1,41 @@
+{
+  "protocol": {
+    "hypothesis": "H8",
+    "training_seeds": [
+      103,
+      211,
+      307
+    ],
+    "evaluation_seeds": [
+      1013,
+      1021,
+      1031
+    ],
+    "episodes_per_evaluation_seed": 32,
+    "steps": 24,
+    "updates": 300,
+    "policies": [
+      "reactive",
+      "planning",
+      "oracle"
+    ],
+    "primary": "paired goal hit rate, planning minus reactive",
+    "secondary": "mean cumulative reward",
+    "criterion": "A positive primary difference in all three independently trained models is required to support a consistent benefit.",
+    "design": "Prespecified local replication after the initial pilot. Same evaluation arenas across training seeds. No search or model selection."
+  },
+  "protocol_sha256": "33658de73eb241c3b8b3b16f20313e98d774a24d01aa72cc05e489ee4f2dd80e",
+  "source_digest": "af31c9894d1d4dcebf9912805593102314237fb13264372330061be4254312f8",
+  "torch": "2.11.0+cpu",
+  "training_config": {
+    "seed": 11,
+    "width": 12,
+    "architecture": "five",
+    "updates": 300,
+    "batch": 48,
+    "horizon": 4,
+    "streams": 8,
+    "lr": 0.006,
+    "save_every": 50
+  }
+}

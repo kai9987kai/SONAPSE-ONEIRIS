@@ -6,3 +6,5 @@
 - Longer rollouts accumulated substantial spatial error despite bounded numerical state. Numerical stability does not establish spatial consistency.
 - Error-prioritized replay and synthetic replay did not consistently improve the secondary reservoir. All condition values and per-seed effects remain in the evidence registry.
 
+
+The follow-up with training seeds 103, 211 and 307 yielded 52, 62 and 58 goal hits per 96 evaluation worlds. The reactive policy reached all 96. This independently initialized experiment reproduced the direction of the original negative transfer finding.

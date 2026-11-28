@@ -56,3 +56,10 @@ Studio adaptive regulation computes twelve bounded proxies, each a .75/.25 expon
 
 The official SCX reader verifies atomic HDF5 checkpoints using decoded-size limits. Regions and abstract edges expose one recurrent weight block for each population. The extension sonapse.oneiris v1 stores exact model tensors, named Adam moments, configuration, update number and learning curves. Generic tools can inspect the projection. ONEIRIS reconstructs full GRU dynamics from the extension. A seed derived from the update index regenerates each training batch. Resume the most recent working checkpoint with identical settings and an equal or larger update count. Interrupted progress after the last checkpoint must be recomputed. Interactive branches are in-memory snapshots. Studio export is an inspection trace.
 
+
+
+## Hierarchical recall and external conditioning
+
+The library projects its provenance ledger into sensory, working, episodic, semantic, procedural, spatial, temporal, prospective, counterfactual and imagined views. Semantic summaries group position quadrants. Procedural summaries estimate mean displacement for each action, separately by source. Consolidating five futures stores the selected trajectory as prospective and the alternatives as counterfactual. All five carry imagined provenance.
+
+The optional ONNX interface accepts a bounded two-layer visual encoder, checks its graph and tensor contract, and reconstructs the supported operations into a local CPU runtime. The adapter accounts for external image count, file digest and execution time. Install onnx and onnxruntime to execute `python -m scripts.local_encoder --export`. The main pilot has no such dependency.

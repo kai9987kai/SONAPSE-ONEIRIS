@@ -1,6 +1,7 @@
 """Generate Markdown, PDF, seed-level summaries and figures from a completed pilot."""
 
 import json
+import csv
 from collections import defaultdict
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -204,8 +205,6 @@ def export(run):
     ]
     supplemental = Path("results/plasticity.csv")
     if supplemental.exists():
-        import csv
-
         with supplemental.open() as f:
             plastic = list(csv.DictReader(f))
         means = {
@@ -220,6 +219,35 @@ def export(run):
                 "Supplemental primary-circuit plasticity",
                 f"A separate online study preserved 365 active candidate-gate edges in five populations. Thirty rewires per structural run raised mean prediction MSE to {means['True']:.5f}, compared with {means['False']:.5f} under fixed topology and the same reward-modulated updates. All three paired seeds worsened. The sparse scale study executed 16 steps at up to 65,536 synthetic units, separately from this trained circuit.",
             ),
+        )
+    replication = Path("results/h8-replication/raw.csv")
+    if replication.exists():
+        with replication.open() as f:
+            records = list(csv.DictReader(f))
+        training_seeds = sorted({r["train_seed"] for r in records})
+        paired = []
+        for seed in training_seeds:
+            counts = {
+                p: sum(
+                    round(32 * float(r["success"]))
+                    for r in records
+                    if r["train_seed"] == seed and r["policy"] == p
+                )
+                for p in ("planning", "reactive")
+            }
+            paired.append(
+                f"seed {seed}: {counts['planning']}/96 versus {counts['reactive']}/96"
+            )
+        replication_text = (
+            "A local protocol committed before execution specified three fresh training seeds, three fresh evaluation seeds and 300 updates per model. Goal hits for planning versus reactive control were "
+            + ", ".join(paired)
+            + ". Each trained model faced the same 96 evaluation worlds. The prespecified criterion required a positive difference for every model. The observed differences failed that criterion. The shared worlds preclude treating all 288 model-world pairs as independent environmental samples."
+        )
+        sections.insert(-3, ("Prespecified H8 replication", replication_text))
+        (dest / "H8_REPLICATION.md").write_text(
+            "# Independent model initializations\n\n"
+            + replication_text
+            + "\n\nProtocol: configs/h8-replication.json. Execute: python -m scripts.h8_replication. Raw results and checkpoints: results/h8-replication/."
         )
     title = "SONAPSE-ONEIRIS: Multiplexed Neural Memory Grafts and Cooperative Connectomes for Continuous Computational Imagination"
     md = (

@@ -20,6 +20,8 @@ def serve(checkpoint, port=8765):
     def execute(target, op, data):
         if op == "/step":
             return target.step(**data)
+        if op == "/consolidate":
+            return target.consolidate()
         if op == "/edit":
             return target.edit_memory(**data)
         if op == "/import":
@@ -62,6 +64,13 @@ def serve(checkpoint, port=8765):
                 self.respond(200, dict(version=1, checkpoint=digest, events=journal))
             elif self.path == "/state":
                 self.respond(200, session.view())
+            elif self.path.startswith("/memory/"):
+                from .hierarchy import KINDS, recall
+
+                kind = self.path.rsplit("/", 1)[-1]
+                if kind not in KINDS:
+                    return self.respond(400, {"error": "unknown tier"})
+                self.respond(200, recall(session, kind))
             elif self.path == "/futures":
                 self.respond(200, session.futures())
             elif self.path == "/research":

@@ -64,6 +64,10 @@ Across seeds, learned planning reduced goal hits and cumulative reward. Position
 
 A separate online study preserved 365 active candidate-gate edges in five populations. Thirty rewires per structural run raised mean prediction MSE to 0.10007, compared with 0.09970 under fixed topology and the same reward-modulated updates. All three paired seeds worsened. The sparse scale study executed 16 steps at up to 65,536 synthetic units, separately from this trained circuit.
 
+## Prespecified H8 replication
+
+A local protocol committed before execution specified three fresh training seeds, three fresh evaluation seeds and 300 updates per model. Goal hits for planning versus reactive control were seed 103: 52/96 versus 96/96, seed 211: 62/96 versus 96/96, seed 307: 58/96 versus 96/96. Each trained model faced the same 96 evaluation worlds. The prespecified criterion required a positive difference for every model. The observed differences failed that criterion. The shared worlds preclude treating all 288 model-world pairs as independent environmental samples.
+
 ## Ethics and reproducibility
 
 The packaged data contain synthetic motion and an attributed anatomical edge list. No participant recordings were collected. The trained dynamics are synthetic and provide no evidence of subjective experience. The manifest preserves package source hash, checkpoint hash, configuration, seeds, machine, software and learning curves. See REPRODUCIBILITY.md for exact commands.

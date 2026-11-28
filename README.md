@@ -4,6 +4,8 @@ An offline research observatory for studying whether remembered transitions and 
 
 **Pilot finding.** Across 96 paired synthetic navigation episodes, reactive control reached the goal 96 times and imagined planning reached it 55 times. The recurrent model predicted short trajectories better than the restart control. Its long rollouts drifted. See [the paper](research/PAPER.pdf), [all conditions](research/RESULTS.md), and [requirement coverage](docs/MASTER_PROMPT_AUDIT.md).
 
+A prespecified follow-up trained three additional models and compared each with the reactive policy on the same 96 fresh worlds. Planning reached the goal in 52, 62 and 58 worlds respectively. Reactive control reached it in all 96. See [replication protocol and results](research/H8_REPLICATION.md).
+
 ## Open the laboratory
 
 Open **web/index.html** directly to play a bundled 25-frame recording with no installation. To change the model or operate the live controls, start the local backend from the repository root.

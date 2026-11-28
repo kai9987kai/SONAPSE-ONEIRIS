@@ -256,6 +256,27 @@ class Session:
             chosen=int(score.argmin()),
         )
 
+    def consolidate(self):
+        branch = self.futures()
+        parents = [self.bank_ids[i] for i in self.selected]
+        for action in range(len(ACTIONS)):
+            self.archive.append(
+                dict(
+                    id=self.next_id,
+                    source="imagined",
+                    parents=list(parents),
+                    tier="prospective"
+                    if action == branch["chosen"]
+                    else "counterfactual",
+                    action=ACTIONS[action].tolist(),
+                    position=branch["path"][-1][action],
+                    trajectory=[step[action] for step in branch["path"]],
+                    score=branch["score"][action],
+                )
+            )
+            self.next_id += 1
+        return self.view()
+
     def edit_memory(self, slot, content):
         if type(slot) is not int or slot not in range(16):
             raise ValueError("invalid source slot")
