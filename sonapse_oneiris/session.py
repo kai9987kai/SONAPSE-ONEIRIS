@@ -234,19 +234,27 @@ class Session:
         )
 
     @torch.no_grad()
-    def futures(self):
-        """Score five constant-action branches without touching external state."""
-        pos = self.pos.repeat(5, 1)
-        goal = self.goal.repeat(5, 1)
-        bank = self.bank[:, self.selected].repeat(5, 1, 1)
-        state = {r: h.repeat(5, 1) for r, h in self.hidden.items()}
+    def rollout(self, actions, depth):
+        """Imagine one path per action from the same state and frozen memory bank."""
+        if type(depth) is not int or not 1 <= depth <= 12:
+            raise ValueError("planning depth must be 1..12 ticks")
+        count = len(actions)
+        pos = self.pos.repeat(count, 1)
+        goal = self.goal.repeat(count, 1)
+        bank = self.bank[:, self.selected].repeat(count, 1, 1)
+        state = {r: h.repeat(count, 1) for r, h in self.hidden.items()}
         trajectory = []
-        for _ in range(4):
+        for _ in range(depth):
             pos, state, value, *_ = self.model(
-                pos, ACTIONS, goal, bank, state, feedback=0.15
+                pos, actions, goal, bank, state, feedback=0.15
             )
             trajectory.append(pos.tolist())
         score = (pos - goal).norm(dim=-1) + 0.05 * value
+        return trajectory, score
+
+    def futures(self, depth=4):
+        """Score five constant-action branches without touching external state."""
+        trajectory, score = self.rollout(ACTIONS, depth)
         return dict(
             source="imagined",
             start=self.pos[0].tolist(),

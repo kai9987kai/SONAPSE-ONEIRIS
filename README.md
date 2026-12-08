@@ -20,6 +20,24 @@ python -m venv .venv
 
 Visit http://127.0.0.1:8765 and use **Single step** to predict without new external input. **Observe action** queries the arena. Select source slots and change an action after **Save branch** to compare alternative futures. **Return to branch** restores imagined state. The external arena and event ledger keep their own clocks. **Memory library** exposes observed and generated records. The optional local file and capture controls map sensory samples to two coordinates. The model was trained on simulated positions. Captured media are outside its training distribution.
 
+## Live policy arena
+
+Open **Policy arena** on the local dashboard. The default **Paired comparison** gives the reactive controller and the planner identical starting observations, wind, inertia and goal. Each takes one real simulator action per tick. Solid tracks show observed motion. Dashed branches show what the planner predicted before its latest action. Use **One tick** to inspect a decision, or **Run** to follow the comparison. The arena has its own state and run record.
+
+![The two controllers approaching the goal on seed 159](docs/policy-arena.png)
+
+**Manual flight** lets you steer the point. **Reactive pursuit** steers along the largest coordinate gap to the goal. **Imagined pursuit** ranks five constant-action futures and executes the first action of its preferred branch. Set the world seed and a horizon of 1–12 ticks, then select **Start new run**. Each run supports up to 96 observed ticks per controller.
+
+**Forecast calibration** holds the chosen action through each forecast window. The model predicts every position before the first observation arrives. The chart groups observed errors by forecast lead and compares them with predicting the starting position throughout the window. Each new window lets you change the action. The map shows the frozen forecast, observed trail and current error segment.
+
+**Export run** saves the checkpoint fingerprint, settings, actions, predictions and outcomes. **Replay file** reconstructs each recorded tick on the same checkpoint and checks its measurements before loading the run. A verified recording can continue from its last tick. The original studio session files still load through **Load session**.
+
+The CPU calibration check used 12 seeded validation worlds, five consecutive eight-tick windows per world, and each of the five actions once per world. At lead one, mean position error was 0.086 for the model and 0.098 for persistence. At lead eight, it was 0.534 and 1.127 respectively. These measurements describe constant-action forecasts from the bundled checkpoint. See [per-world measurements](results/arena-calibration.json).
+
+```powershell
+python -m scripts.arena_calibration --output results/my-arena-calibration.json
+```
+
 ## Reproduce and explore
 
 ```powershell

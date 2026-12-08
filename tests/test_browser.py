@@ -66,8 +66,43 @@ def test_chrome_live_and_file(tmp_path):
             assert restored.ok and restored.json() == before
             page.locator('[data-tab="bench"]').click()
             assert "position_mse" in page.locator("#records").inner_text()
+            page.locator('[data-tab="arena"]').click()
+            page.wait_for_selector("#arenaStep:enabled")
+            page.locator("#arenaStep").click()
+            page.wait_for_function("arenaTick.textContent === 'Tick 1 / 96'")
+            paired = page.request.get(base + "/arena/state").json()
+            assert len(paired["branches"]["path"]) == 4
+            assert set(paired["history"][0]) == {"reactive", "planner"}
+            stale = dict(run_id=paired["run_id"], tick=0)
+            assert page.request.post(base + "/arena/step", data=stale).status == 409
+            page.locator("#arenaMode").select_option("forecast")
+            page.locator("#arenaDepth").select_option("2")
+            page.locator("#arenaNew").click()
+            page.wait_for_function("arenaTick.textContent === 'Tick 0 / 96'")
+            page.locator("#arenaAction").select_option("2")
+            page.locator("#arenaRun").click()
+            page.wait_for_function("parseInt(arenaTick.textContent.split(' ')[1]) >= 3")
+            page.locator("#arenaRun").click()
+            page.wait_for_selector("#arenaNew:enabled")
+            assert page.locator("#arenaMetric").input_value() == "calibration"
+            assert "persistence" in page.locator("#arenaMetrics").inner_text()
+            with page.expect_download() as saved:
+                page.locator("#arenaSave").click()
+            file = tmp_path / "arena.json"
+            saved.value.save_as(file)
+            receipt = page.request.get(base + "/arena/receipt").json()
+            page.locator("#arenaNew").click()
+            page.wait_for_function("arenaTick.textContent === 'Tick 0 / 96'")
+            page.locator("#arenaFile").set_input_files(file)
+            page.wait_for_function("arenaStatus.textContent.includes('Verified')")
+            assert page.request.get(base + "/arena/receipt").json() == receipt
+            assert page.request.get(base + "/state").json() == before
+            assert page.request.get(base + "/snapshot").json() == snapshot
+            page.set_viewport_size({"width": 390, "height": 844})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             page.goto(Path("web/index.html").resolve().as_uri())
             page.wait_for_selector("#chips button")
+            assert page.locator('[data-tab="arena"]').is_disabled()
             page.locator("#step").click()
             assert "0001" in page.locator("#tick").inner_text()
             assert not errors

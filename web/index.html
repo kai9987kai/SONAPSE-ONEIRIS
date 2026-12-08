@@ -221,6 +221,7 @@
     <h1>Imagination studio</h1>
     <nav>
       <button class="active" data-tab="studio">Live studio</button
+      ><button data-tab="arena" disabled title="Requires the local backend">Policy arena</button
       ><button data-tab="instruments">Research instruments</button
       ><button data-tab="library">Memory library</button
       ><button data-tab="bench">Experiment archive</button>
@@ -369,6 +370,62 @@
         </aside>
       </div>
     </section>
+    <section id="arena" class="off" aria-label="Live policy arena">
+      <form id="arenaConfig" class="arena-settings">
+        <label>Live mode<select id="arenaMode">
+          <option value="paired">Paired comparison</option>
+          <option value="manual">Manual flight</option>
+          <option value="reactive">Reactive pursuit</option>
+          <option value="planner">Imagined pursuit</option>
+          <option value="forecast">Forecast calibration</option>
+        </select></label>
+        <label>World seed<input id="arenaSeed" type="number" min="0" max="2147483647" step="1" value="159" required></label>
+        <label>Horizon (ticks)<select id="arenaDepth">
+          <option>1</option><option>2</option><option>3</option><option selected>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+          <option>9</option><option>10</option><option>11</option><option>12</option>
+        </select></label>
+        <button id="arenaNew" type="submit">Start new run</button>
+      </form>
+      <div class="arena-layout">
+        <article>
+          <div class="arena-heading"><h2>Arena trajectories</h2><output id="arenaTick"></output></div>
+          <canvas id="arenaMap" width="640" height="490" aria-label="Observed trajectories and the latest five imagined paths"></canvas>
+          <div class="arena-legend" id="arenaLegend"></div>
+          <div class="toolbar">
+            <button id="arenaRun" class="primary">Run</button><button id="arenaStep">One tick</button>
+            <label id="arenaSteering" hidden>Action<select id="arenaAction">
+              <option value="0">Coast</option><option value="1">East</option><option value="2">West</option>
+              <option value="3">South</option><option value="4">North</option>
+            </select></label>
+            <label>Speed<select id="arenaSpeed"><option value="1">1 Hz</option><option value="4" selected>4 Hz</option><option value="8">8 Hz</option></select></label>
+          </div>
+          <p id="arenaStatus" role="status" class="desc">Connecting to the arena…</p>
+        </article>
+        <div class="arena-analysis">
+          <article>
+            <div class="arena-heading"><h2>Run measurements</h2><span id="arenaSeedLabel"></span></div>
+            <div id="arenaMetrics"></div>
+            <label>Plot<select id="arenaMetric">
+              <option value="distance">Distance to goal</option>
+              <option value="error">One-step prediction error</option>
+              <option value="persistence_error">Persistence error</option>
+              <option value="calibration" hidden>Error by forecast horizon</option>
+            </select></label>
+            <canvas id="arenaPlot" width="440" height="175" aria-label="Selected measurement against observed ticks"></canvas>
+            <p class="desc" id="arenaPlotNote"></p>
+          </article>
+          <article>
+            <h2>Run record</h2>
+            <p class="desc">Save the actions, predictions and observations. Replay checks each tick against the same checkpoint.</p>
+            <div class="toolbar">
+              <button id="arenaSave">Export run</button><button id="arenaLoad">Replay file</button>
+              <input id="arenaFile" type="file" accept=".json" hidden>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
     <section id="instruments" class="off">
       <div class="grid">
         <article>
@@ -494,6 +551,7 @@
       offline = location.protocol === "file:";
     let state,
       playing = false,
+      playbackGeneration = 0,
       busy = false,
       selected = [],
       rows = [],
@@ -635,21 +693,26 @@
           );
       } catch (e) {
         $("status").textContent = e.message;
-        playing = false;
+        pauseStudio();
       } finally {
         busy = false;
       }
     }
     $("step").onclick = () => advance();
     $("observe").onclick = () => advance(true);
+    function pauseStudio() {
+      playing = false;
+      playbackGeneration++;
+      $("play").textContent = "Run";
+    }
     $("play").onclick = async () => {
-      playing = !playing;
-      $("play").textContent = playing ? "Pause" : "Run";
-      if (playing) {
-        while (playing) {
-          await advance();
-          await new Promise((r) => setTimeout(r, 1000 / +$("speed").value));
-        }
+      if (playing) return pauseStudio();
+      const generation = ++playbackGeneration;
+      playing = true;
+      $("play").textContent = "Pause";
+      while (playing && generation === playbackGeneration) {
+        await advance();
+        await new Promise((r) => setTimeout(r, 1000 / +$("speed").value));
       }
     };
     for (const id of ["branch", "restore", "reset"])
@@ -694,6 +757,7 @@
           });
           document.querySelector("h1").textContent = {
             studio: "Imagination studio",
+            arena: "Live policy arena",
             instruments: "Research instruments",
             library: "Memory library",
             bench: "Experiment archive",
@@ -711,6 +775,13 @@
             e.disabled = true;
           $("speed").disabled = false;
         } else {
+          const arenaStyle = document.createElement("link");
+          arenaStyle.rel = "stylesheet";
+          arenaStyle.href = "/arena.css";
+          document.head.append(arenaStyle);
+          const arenaScript = document.createElement("script");
+          arenaScript.src = "/arena.js";
+          document.head.append(arenaScript);
           draw(await api("state"));
           $("mode").textContent = "Live trained model · localhost";
           rows = await api("results");
